@@ -83,15 +83,14 @@ Edit the HTML in `src/wp/pages/<page>/main.html`. It is Divi markup, and rebuild
 |---|---|---|
 | `PUBLIC_TURNSTILE_SITE_KEY` | Plain text (used at build time) | Turnstile site key |
 | `TURNSTILE_SECRET` | Secret | Turnstile secret key |
-| `ZEPTOMAIL_TOKEN` | Secret | ZeptoMail "Send Mail" token |
-| `ZEPTOMAIL_URL` | Plain text, optional | `https://api.zeptomail.ca/v1.1/email` if the Zoho account is in the Canada region (default is `.com`) |
-| `MAIL_FROM` | Plain text | A sender on a domain verified in ZeptoMail, e.g. `website@goodszilla.ca` |
+| `RESEND_API_KEY` | Secret | Resend API key with sending access (resend.com → API Keys) |
+| `MAIL_FROM` | Plain text | A sender on a domain verified in Resend, e.g. `Goodszilla website <website@goodszilla.ca>` |
 | `CONTACT_TO` | Plain text | `info@goodszilla.ca` |
 | `HUBSPOT_TOKEN` | Secret, optional | HubSpot private app token with `crm.objects.contacts.write` (newsletter signups) |
 | `HUBSPOT_LIST_ID` | Plain text, optional | HubSpot list to add signups to |
 
 - If HubSpot isn't set up or fails, signups are emailed to `CONTACT_TO` instead, so none are lost.
-- If the Turnstile or ZeptoMail values are missing, the forms show "please email info@goodszilla.ca".
+- If the Turnstile or Resend values are missing, the forms show "please email info@goodszilla.ca".
 
 5. Push to `main` and it deploys. Every other branch gets its own preview URL.
 6. **CookieYes is locked to goodszilla.ca.** On `*.pages.dev` the banner doesn't show and the console logs an error. Either add the preview domain in CookieYes or ignore it until cutover.

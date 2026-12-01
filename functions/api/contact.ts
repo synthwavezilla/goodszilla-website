@@ -3,8 +3,7 @@
 
 interface Env {
   TURNSTILE_SECRET?: string;
-  ZEPTOMAIL_TOKEN?: string;
-  ZEPTOMAIL_URL?: string;
+  RESEND_API_KEY?: string;
   MAIL_FROM?: string;
   CONTACT_TO?: string;
   HUBSPOT_TOKEN?: string;
@@ -36,23 +35,24 @@ async function verifyTurnstile(env: Env, token: string, ip: string | null) {
   return data.success === true;
 }
 
-async function sendMail(env: Env, subject: string, rows: [string, string][], replyTo?: { address: string; name: string }) {
+async function sendMail(env: Env, subject: string, rows: [string, string][], replyTo?: string) {
   const html = `<table cellpadding="6">${rows.map(([k, v]) => `<tr><td valign="top"><b>${escapeHtml(k)}</b></td><td>${escapeHtml(v).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table>`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
-  const auth = env.ZEPTOMAIL_TOKEN!.startsWith('Zoho-') ? env.ZEPTOMAIL_TOKEN! : `Zoho-enczapikey ${env.ZEPTOMAIL_TOKEN}`;
-  const res = await fetch(env.ZEPTOMAIL_URL || 'https://api.zeptomail.com/v1.1/email', {
+  // MAIL_FROM may be a bare address or "Name <address>"
+  const from = env.MAIL_FROM!.includes('<') ? env.MAIL_FROM! : `Goodszilla website <${env.MAIL_FROM}>`;
+  const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { Authorization: auth, 'Content-Type': 'application/json', Accept: 'application/json' },
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: { address: env.MAIL_FROM, name: 'Goodszilla website' },
-      to: [{ email_address: { address: env.CONTACT_TO } }],
-      ...(replyTo ? { reply_to: [replyTo] } : {}),
+      from,
+      to: [env.CONTACT_TO],
+      ...(replyTo ? { reply_to: replyTo } : {}),
       subject: subject.replace(/[\r\n]+/g, ' '),
-      htmlbody: html,
-      textbody: text,
+      html,
+      text,
     }),
   });
-  if (!res.ok) throw new Error(`ZeptoMail ${res.status}: ${await res.text()}`);
+  if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
 }
 
 // Same destination the old Divi newsletter used: a HubSpot contact (and list, if set)
@@ -77,8 +77,8 @@ async function addToHubSpot(env: Env, email: string, name: string) {
 }
 
 export async function onRequestPost({ request, env }: { request: Request; env: Env }) {
-  if (!env.TURNSTILE_SECRET || !env.ZEPTOMAIL_TOKEN || !env.MAIL_FROM || !env.CONTACT_TO) {
-    console.error('contact: missing env (TURNSTILE_SECRET, ZEPTOMAIL_TOKEN, MAIL_FROM, CONTACT_TO)');
+  if (!env.TURNSTILE_SECRET || !env.RESEND_API_KEY || !env.MAIL_FROM || !env.CONTACT_TO) {
+    console.error('contact: missing env (TURNSTILE_SECRET, RESEND_API_KEY, MAIL_FROM, CONTACT_TO)');
     return json(500, { error: 'The form is not available right now, please email info@goodszilla.ca.' });
   }
 
@@ -108,7 +108,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       } catch (err) {
         // Never lose a signup: fall back to an email
         console.error('contact: hubspot failed, emailing instead', (err as Error).message);
-        await sendMail(env, 'Newsletter signup (goodszilla.ca)', [['Name', name], ['Email', email], ['Page', page]], { address: email, name });
+        await sendMail(env, 'Newsletter signup (goodszilla.ca)', [['Name', name], ['Email', email], ['Page', page]], email);
       }
       return json(200, { ok: true });
     }
@@ -126,7 +126,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
         env,
         `${form}: ${name || replyEmail} (goodszilla.ca)`,
         [...fields.map((f): [string, string] => [f.label, f.value]), ['Page', page]],
-        { address: replyEmail, name },
+        replyEmail,
       );
       return json(200, { ok: true });
     }
