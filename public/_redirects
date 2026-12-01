@@ -1,0 +1,35 @@
+# Cloudflare Pages redirects. Old WordPress URLs keep working or land somewhere sensible.
+
+# Same URLs as WordPress for the feed and sitemap (200 = served in place, no redirect)
+/feed/ /feed/index.xml 200
+/feed /feed/index.xml 200
+/sitemap.xml /sitemap-index.xml 200
+/wp-sitemap.xml /sitemap.xml 301
+/sitemap-misc.xml /sitemap.xml 301
+/post-sitemap.xml /sitemap.xml 301
+/page-sitemap.xml /sitemap.xml 301
+/comments/feed/ /feed/ 301
+/category/:cat/feed/ /feed/ 301
+
+# Pages that moved on WordPress already
+/for-charities/ /for-charities-2/ 301
+/for-charities /for-charities-2/ 301
+# Dead link in the Privacy Policy (404 on WordPress too)
+/partner.html /for-charities-2/ 301
+# Posts WordPress left on placeholder slugs
+/auto-draft/ /a-good-cause-automated-comprehensive-solution/ 301
+/auto-draft /a-good-cause-automated-comprehensive-solution/ 301
+/hello-world/ /10-canadian-organizations-to-support-this-black-history-month/ 301
+/hello-world /10-canadian-organizations-to-support-this-black-history-month/ 301
+
+# Old Divi projects point at the matching story
+/project/a-good-cause-different-marketing-options/ /a-good-cause-automated-comprehensive-solution/ 301
+/project/shopwise-consistent-customer-engagement/ /shopwise-increased-their-aov-by-almost-25/ 301
+/project/* /case-studies/ 301
+/project /case-studies/ 301
+
+# WordPress-only listings
+/author/* /blog/ 301
+/case-studies/page/* /case-studies/ 301
+/blog/page/* /blog/ 301
+/page/* / 301

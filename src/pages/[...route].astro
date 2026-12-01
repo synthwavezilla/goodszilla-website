@@ -1,0 +1,43 @@
+---
+import type { GetStaticPaths } from 'astro';
+import WpLayout from '../layouts/WpLayout.astro';
+import { assembleBody, pageId, pages, type WpParts } from '../lib/wp';
+import { ARCHIVE_PAGE_SIZE, CATEGORY_NAMES, applyPageLists, archiveCards, inCategory, renderArchive } from '../lib/lists';
+import { publishedPosts } from '../lib/posts';
+import { homeJsonLd, pageDescription } from '../lib/seo';
+
+// Every WordPress page at its original URL, plus category archives built from the posts
+export const getStaticPaths = (async () => {
+  const all = await publishedPosts();
+  const captured = pages();
+  const byKey = new Map(captured.map((p) => [p.key, p]));
+  const toParam = (route: string) => route.replace(/^\/|\/$/g, '') || undefined;
+
+  const regular = captured
+    .filter((p) => !p.key.startsWith('category__') && p.key !== '404')
+    .map((p) => ({ params: { route: toParam(p.meta.route) }, props: { page: p, main: applyPageLists(p.key, p.main, all) } }));
+
+  const known = archiveCards(captured.filter((p) => p.key.startsWith('category__')).map((p) => p.main));
+  const archives = Object.keys(CATEGORY_NAMES).flatMap((slug) => {
+    const posts = all.filter(inCategory(slug));
+    const count = Math.max(1, Math.ceil(posts.length / ARCHIVE_PAGE_SIZE));
+    return Array.from({ length: count }, (_, i) => {
+      const n = i + 1;
+      // Later pages reuse page 2's markup (its body classes say "paged"), page 1 its own
+      const template = byKey.get(n === 1 ? `category__${slug}` : `category__${slug}__page__${n}`) ?? byKey.get(`category__${slug}__page__2`) ?? byKey.get(`category__${slug}`)!;
+      const route = n === 1 ? `/category/${slug}/` : `/category/${slug}/page/${n}/`;
+      const slice = posts.slice(i * ARCHIVE_PAGE_SIZE, n * ARCHIVE_PAGE_SIZE);
+      const bodyClass = template.meta.bodyAttrs.class?.replace(/\b(paged-|category-paged-)\d+/g, `$1${n}`);
+      const page: WpParts = { ...template, meta: { ...template.meta, route, bodyAttrs: { ...template.meta.bodyAttrs, class: bodyClass ?? '' } } };
+      return { params: { route: toParam(route) }, props: { page, main: renderArchive(template.main, slug, slice, n, count, known) } };
+    });
+  });
+
+  return [...regular, ...archives];
+}) satisfies GetStaticPaths;
+
+const { page, main } = Astro.props as { page: WpParts; main: string };
+const { meta } = page;
+const body = meta.classic ? main : assembleBody(meta.prefix, main, page.tail, meta.route, pageId(meta));
+---
+<WpLayout head={page.head} bodyAttrs={meta.bodyAttrs} body={body} seo={{ description: pageDescription(meta.route), jsonLd: meta.route === '/' ? homeJsonLd() : undefined }} />

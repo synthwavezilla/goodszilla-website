@@ -1,0 +1,18 @@
+---
+import type { GetStaticPaths } from 'astro';
+import WpLayout from '../layouts/WpLayout.astro';
+import { assembleBody } from '../lib/wp';
+import { publishedPosts, renderPost, type Post } from '../lib/posts';
+import { postSeo } from '../lib/seo';
+
+// Posts keep their WordPress URLs at the site root
+export const getStaticPaths = (async () => {
+  const all = await publishedPosts();
+  return all.map((post) => ({ params: { slug: post.id }, props: { post, all } }));
+}) satisfies GetStaticPaths;
+
+const { post, all } = Astro.props as { post: Post; all: Post[] };
+const { main, head, tail, meta } = renderPost(post, all);
+const body = assembleBody(meta.prefix, main, tail, `/${post.id}/`, undefined);
+---
+<WpLayout head={head} bodyAttrs={meta.bodyAttrs} body={body} seo={postSeo(post)} />

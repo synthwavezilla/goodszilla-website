@@ -1,0 +1,9 @@
+{
+  "route": "/pricing/",
+  "title": "Pricing | Goodszilla",
+  "bodyAttrs": {
+    "class": "page-template-default page page-id-987507551 et-tb-has-template et-tb-has-header et-tb-has-footer et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter osx et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db el-divi-blog-extras-archive-template"
+  },
+  "prefix": "\n\t",
+  "classic": false
+}

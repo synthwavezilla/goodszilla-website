@@ -1,0 +1,9 @@
+{
+  "route": "/category/shopping-app/",
+  "title": "Shopping App | Goodszilla",
+  "bodyAttrs": {
+    "class": "archive category category-shopping-app category-17 et-tb-has-template et-tb-has-header et-tb-has-footer et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter osx et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db el-divi-blog-extras-archive-template"
+  },
+  "prefix": "\n\t",
+  "classic": false
+}

@@ -1,0 +1,113 @@
+
+.dfh-3 .et_mobile_menu .menu-item-has-children > a:after {
+  content: '\50';
+  display: block !important;
+	font-family: 'ETmodules';
+	font-size: 16px;
+	font-weight: normal;
+	position: absolute;
+	right: 10px;
+	top: 13px;
+}
+
+.dfh-3 .et_mobile_menu .menu-item-has-children > .dfh-menu-switched-icon:after {
+	content: '\4f';
+}
+  
+.dfh-3 .et_mobile_menu .menu-item-has-children > a {
+	position: relative;
+}
+
+.dfh-3 .et_mobile_menu .menu-item-has-children .sub-menu li {
+	display: none;
+}
+
+.dfh-3 .et_mobile_menu .menu-item-has-children .sub-menu .dfh-show-menu-items {
+	display: block;
+}
+  
+.dfh-3 .nav li li {
+  padding: 0 !important;
+}
+  
+.dfh-3 .et_pb_menu .et_mobile_menu,
+.dfh-3 .et_mobile_menu {
+  padding: 0 !important;
+  border-width: 2px;
+	border-radius: 5px;
+}
+  
+.dfh-3 .et_pb_menu .et_mobile_menu a,
+.dfh-3 .et_mobile_menu a {
+  padding: 12px 20px !important;
+}
+  
+  
+.dfh-3 .et-menu .menu-item-has-children>a:first-child:after {
+  top: 10px !important;
+}
+  
+.dfh-3.et_pb_menu .et-menu-nav li.mega-menu ul.sub-menu {
+  border-width: 2px !important;
+  border-radius: 5px !important;
+  padding: 10px 20px !important;
+  width: 100% !important;
+}
+  
+.dfh-3 .nav li.mega-menu li {
+  border-bottom: none !important;
+}
+  
+.et-db #et-boc .et-l .dfh-3 .et-menu-nav li.mega-menu li>a {
+  width: 140px !important;
+}
+  
+.dfh-3.et_pb_menu .et-menu-nav li.mega-menu ul.sub-menu a {
+  padding: 12px 0 !important;
+}
+  
+@media screen and (min-width: 981px) {
+.dfh-3 .et-menu > .menu-item-has-children > .sub-menu:before {
+  font-family: ETmodules;
+  content: '\42';
+  position: absolute;
+  right: 20px;
+  top: -17px;
+  font-size: 30px;
+}
+  
+.dfh-3 .et-menu > .menu-item-has-children.mega-menu > .sub-menu:before {
+  content: '';
+}
+
+.dfh-3 .et-menu .sub-menu .menu-item-has-children>a:first-child:after {
+  content: "\35" !important;
+}
+
+.et-db #et-boc .et-l .dfh-3.et_pb_menu .et-menu-nav li ul.sub-menu li ul.sub-menu {
+  left: 200px !important;
+  top: 0;
+}
+  
+.et-db #et-boc .et-l .dfh-3.et_pb_menu .et-menu-nav li.mega-menu ul.sub-menu li ul.sub-menu {
+  left: 0 !important;
+  padding: 0 !important;
+}
+}
+  
+@media screen and (max-width: 980px) {
+.dfh-3 .et_pb_menu_inner_container {
+  align-items: center;
+	display: flex;
+	padding-bottom: 10px;
+}
+
+.dfh-3 .et_pb_menu__logo-wrap {
+	margin-bottom: 0 !important;
+}
+	
+.dfh-3 .et_pb_menu__wrap {
+	justify-content: flex-end !important;
+  margin-top: -8px;
+}
+}

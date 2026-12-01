@@ -1,0 +1,9 @@
+---
+import WpLayout from '../layouts/WpLayout.astro';
+import { assembleBody, pages } from '../lib/wp';
+
+// WordPress's "Something's not right" page; Cloudflare serves dist/404.html for unknown URLs
+const page = pages().find((p) => p.key === '404')!;
+const body = assembleBody(page.meta.prefix, page.main, page.tail, '/404/', undefined);
+---
+<WpLayout head={page.head} bodyAttrs={page.meta.bodyAttrs} body={body} canonical={false} />

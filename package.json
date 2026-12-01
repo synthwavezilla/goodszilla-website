@@ -1,0 +1,25 @@
+{
+  "name": "goodszilla-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "import:wp": "node scripts/import-wp.ts",
+    "optimize:images": "node scripts/optimize-images.ts"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "sharp": "^0.35.4"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}
